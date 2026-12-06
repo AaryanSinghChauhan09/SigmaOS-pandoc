@@ -69,7 +69,7 @@ cmd_to() {
         "${fa[@]}" "$f" -o "$out" && echo "wrote: $out"
 }
 
-cmd_md() { cmd_to html "${1:-}" "${2:-${1%.*}.html}"; }
+cmd_md() { local f="${1:-}" out="${2:-}"; [[ -n "$f" && -z "$out" ]] && out="${f%.*}.html"; cmd_to html "$f" "$out"; }
 
 cmd_batch() {
     have_pandoc || return 2
