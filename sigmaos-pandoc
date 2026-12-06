@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# sigmaos-pandoc — document converter for SigmaOS.
+# Wraps pandoc(1) with SigmaOS presets: markdown<->html/pdf/docx/epub,
+# standalone output, and TOC/table-of-contents generation.
+# Inspired by pandoc(1), Typora export, and docs-as-code pipelines.
+#
+# Commands:
+#   sigmaos-pandoc info FILE            Show detected input format
+#   sigmaos-pandoc to html|pdf|docx|epub|txt FILE [OUT]
+#   sigmaos-pandoc md FILE              Quick markdown->html preview
+#   sigmaos-pandoc batch DIR EXT        Convert all supported files in DIR
+#   -h, --help                          Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 pandoc missing.
+
+set -u
+PROG="sigmaos-pandoc"
+PANDOC="${SIGMAOS_PANDOC:-pandoc}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  info FILE                  Detect input format
+  to FMT FILE [OUT]          Convert to html|pdf|docx|epub|txt|latex|rtf
+  md FILE [OUT]              Markdown -> standalone HTML (alias for 'to html')
+  batch DIR EXT              Convert every supported file in DIR to EXT
+  -h, --help                 Show this help
+
+Formats: html pdf docx epub txt latex rtf odt
+OUT defaults to <file>.<ext> beside the input.
+EOF
+}
+
+have_pandoc() {
+    command -v "$PANDOC" >/dev/null 2>&1 || {
+        echo "$PROG: pandoc not installed (sudo pacman -S pandoc / extra)" >&2; return 2; }
+}
+
+ext_of() { echo "${1##*.}" | tr 'A-Z' 'a-z'; }
+
+cmd_info() {
+    have_pandoc || return 2
+    local f="${1:-}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG info FILE" >&2; return 1; }
+    "$PANDOC" --version | head -1
+    echo "file: $f"
+    echo "ext:  $(ext_of "$f")"
+    "$PANDOC" -f markdown -t native "$f" 2>/dev/null | head -5 || true
+}
+
+fmt_args() {
+    case "$1" in
+        html)  printf '%s\n' --standalone --toc --metadata title="${2:-Document}" ;;
+        pdf)   printf '%s\n' --pdf-engine=xelatex --toc ;;
+        docx)  printf '%s\n' --toc ;;
+        epub)  printf '%s\n' --toc --metadata title="${2:-Document}" ;;
+        *)     printf '%s\n' ;;
+    esac
+}
+
+cmd_to() {
+    have_pandoc || return 2
+    local fmt="${1:-}" f="${2:-}" out="${3:-}"
+    [[ -n "$fmt" && -f "$f" ]] || { echo "Usage: $PROG to FMT FILE [OUT]" >&2; return 1; }
+    [[ -z "$out" ]] && out="${f%.*}.$fmt"
+    mapfile -t fa < <(fmt_args "$fmt" "$(basename "$f" ${f##*.})")
+    "$PANDOC" -f "$(ext_of "$f" | sed 's/md/markdown/')" -t "$fmt" \
+        "${fa[@]}" "$f" -o "$out" && echo "wrote: $out"
+}
+
+cmd_md() { cmd_to html "${1:-}" "${2:-${1%.*}.html}"; }
+
+cmd_batch() {
+    have_pandoc || return 2
+    local dir="${1:-.}" ext="${2:-html}"
+    [[ -d "$dir" ]] || { echo "Usage: $PROG batch DIR EXT" >&2; return 1; }
+    local n=0
+    for f in "$dir"/*.md "$dir"/*.markdown "$dir"/*.txt; do
+        [[ -f "$f" ]] || continue
+        cmd_to "$ext" "$f" >/dev/null && n=$((n+1))
+    done
+    echo "$PROG: $n files -> .$ext in $dir"
+}
+
+case "${1:-}" in
+    "") echo "Usage: $PROG info|to|md|batch ..." >&2; usage >&2; exit 1 ;;
+    info)   shift; cmd_info "$@" ;;
+    to)     shift; cmd_to "$@" ;;
+    md)     shift; cmd_md "$@" ;;
+    batch)  shift; cmd_batch "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
