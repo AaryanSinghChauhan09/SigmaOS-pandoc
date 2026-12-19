@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pandoc-maintenance
-description: Maintain SigmaOS-pandoc (sigmaos): Document converter — pandoc wrapper, format presets, batch.
+description: "Maintain SigmaOS-pandoc (sigmaos): Document converter — pandoc wrapper, format presets, batch."
 ---
 
 # SigmaOS-pandoc Maintenance & Parity Skill
