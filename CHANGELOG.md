@@ -1,12 +1,15 @@
 # Changelog
 
-All notable changes to `SigmaOS-pandoc` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: Document converter — pandoc wrapper, format presets, batch.
+- initial pandoc component (2026-12-06, `ac2d56c`)
+
+### Fixed
+
+- guard unbound positional args under set -u (2026-12-06, `f8c66ad`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `2df2236`)
