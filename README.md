@@ -2,35 +2,30 @@
 
 - **Description:** Document converter — pandoc wrapper, format presets, batch.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-pandoc`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-pandoc`
 - **Tests:** `tests/` present
 - **Provides:** `documents`
 
 ## CLI
 
 ```
-Usage: $PROG <command> [args]
+sigmaos-pandoc info FILE            Show detected input format
+  sigmaos-pandoc formats              List pandoc output formats
+  sigmaos-pandoc to FMT FILE|- [OUT|-]  Convert (FILE=- reads stdin,
+                                      OUT=- writes stdout)
+  sigmaos-pandoc md FILE [OUT]        Quick markdown->html preview
+  sigmaos-pandoc batch DIR EXT        Convert all supported files in DIR
+  -h, --help                          Show this help
 
-  info FILE                  Detect input format
-  to FMT FILE [OUT]          Convert to html|pdf|docx|epub|txt|latex|rtf
-  md FILE [OUT]              Markdown -> standalone HTML (alias for 'to html')
-  batch DIR EXT              Convert every supported file in DIR to EXT
-  -h, --help                 Show this help
-
-Formats: html pdf docx epub txt latex rtf odt
-OUT defaults to <file>.<ext> beside the input.
+Exit code: 0 ok, 1 usage, 2 pandoc missing, 3 unsupported format.
 ```
 
 ## Test evidence
 
-bash -n clean; verified via pandoc stub — formats/info/to/stdin-pipe/unsupported-fmt exit 3/batch
+bash -n clean; verified via pandoc stub (format validation, stdin/stdout, batch)
 
 ## Quick start
-
-```sh
-(no build recipe — see AGENTS.md)
-```
 
 ```sh
 ./sigmaos-pandoc --help
@@ -44,7 +39,8 @@ bash -n clean; verified via pandoc stub — formats/info/to/stdin-pipe/unsupport
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-pandoc
+./sigmaos-pandoc
 ```
 
 ## Agent notes
