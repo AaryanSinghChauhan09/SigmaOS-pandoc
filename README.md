@@ -2,7 +2,7 @@
 
 - **Description:** Document converter — pandoc wrapper, format presets, batch.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
+- **Language:** Shell · **Maturity:** Stable
 - **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-pandoc`
 - **Tests:** `tests/` present
 - **Provides:** `documents`
@@ -24,7 +24,7 @@ OUT defaults to <file>.<ext> beside the input.
 
 ## Test evidence
 
-bash -n clean
+bash -n clean; verified via pandoc stub — formats/info/to/stdin-pipe/unsupported-fmt exit 3/batch
 
 ## Quick start
 
