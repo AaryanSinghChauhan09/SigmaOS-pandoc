@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Document converter — pandoc wrapper, format presets
- Document converter — pandoc wrapper, format presets
+ SigmaOS component: Document converter — pandoc wrapper, format presets
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
