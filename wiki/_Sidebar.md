@@ -1,6 +1,7 @@
 ## SigmaOS-pandoc
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-pandoc — Development Plan
 - [pandoc_Wiki](pandoc_Wiki.md) — SigmaOS-pandoc Component Wiki
 
 ## Fleet
