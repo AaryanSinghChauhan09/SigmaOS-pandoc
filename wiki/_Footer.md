@@ -1,0 +1,1 @@
+**SigmaOS-pandoc** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-pandoc) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-pandoc/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
